@@ -7,7 +7,7 @@ Brijesh Bhakta's static portfolio, writing site, and collection of browser-based
 
 ## Requirements
 
-- Node.js 24 or newer
+- Node.js 26 or newer (exact version pinned in `.tool-versions`)
 - pnpm 11 or newer
 
 ## Local development

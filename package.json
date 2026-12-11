@@ -3,7 +3,7 @@
 	"version": "2.0.0",
 	"packageManager": "pnpm@11.24.0",
 	"engines": {
-		"node": ">=24"
+		"node": ">=26"
 	},
 	"private": true,
 	"type": "module",
@@ -13,7 +13,7 @@
 		"start": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
 		"build": "ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build",
 		"check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
-		"test": "node --test src/**/*.test.ts",
+		"test": "node --test 'src/**/*.test.ts'",
 		"lint": "eslint src ./*.js ./*.mjs && prettier --check src",
 		"lint:fix": "eslint src ./*.js ./*.mjs --fix && prettier --write src",
 		"format": "prettier --write src",

@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  # Reused by deploy.yml so a deploy only runs after these checks pass.
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .tool-versions
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+      # On pushes deploy.yml builds the site itself; only pull requests need a
+      # separate build here to catch Astro check and build failures.
+      - name: Build
+        if: github.event_name == 'pull_request'
+        run: pnpm build
+        env:
+          PUBLIC_TURN_CREDENTIALS_URL: ${{ vars.PUBLIC_TURN_CREDENTIALS_URL }}
