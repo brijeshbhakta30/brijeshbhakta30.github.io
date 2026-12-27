@@ -13,12 +13,7 @@
 	--wheel-accent: var(--color-accent, #b64b2a);
 	--wheel-accent-hover: var(--color-accent-hover, #91391f);
 	color: var(--wheel-text);
-	font-family:
-		system-ui,
-		-apple-system,
-		BlinkMacSystemFont,
-		"Segoe UI",
-		sans-serif;
+	font-family: var(--font-sans);
 }
 
 html[data-theme="dark"] .wheel-tool {
@@ -53,7 +48,7 @@ html[data-theme="dark"] .wheel-tool {
 .wheel-header h1,
 .wheel-panel h2 {
 	margin: 0;
-	font-family: Georgia, "Times New Roman", serif;
+	font-family: var(--font-serif);
 	font-weight: 400;
 	letter-spacing: -0.03em;
 }
@@ -244,9 +239,8 @@ html[data-theme="dark"] .wheel-tool {
 	width: 100%;
 	min-height: 18rem;
 	resize: vertical;
-	border: 1px solid var(--wheel-rule);
+	border: 1px solid var(--site-control);
 	border-radius: 0;
-	outline: none;
 	background: var(--wheel-bg);
 	padding: 1rem;
 	color: var(--wheel-text);
@@ -313,7 +307,7 @@ html[data-theme="dark"] .wheel-tool {
 
 .wheel-select {
 	min-width: 4.5rem;
-	border: 1px solid var(--wheel-rule);
+	border: 1px solid var(--site-control);
 	background: var(--wheel-bg);
 	padding: 0.55rem 0.75rem;
 	color: var(--wheel-text);
@@ -327,7 +321,6 @@ html[data-theme="dark"] .wheel-tool {
 
 .wheel-select:focus-visible {
 	border-color: var(--wheel-accent);
-	outline: none;
 }
 
 .wheel-dialog {
@@ -396,7 +389,7 @@ html[data-theme="dark"] .wheel-tool {
 .wheel-winner {
 	margin: 1.5rem 0;
 	overflow-wrap: anywhere;
-	font-family: Georgia, "Times New Roman", serif;
+	font-family: var(--font-serif);
 	font-size: clamp(2rem, 8vw, 4rem);
 	line-height: 1;
 }

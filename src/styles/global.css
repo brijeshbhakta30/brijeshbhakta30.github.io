@@ -21,8 +21,9 @@
 	--site-surface: #f8f6f0;
 	--site-text: #191a17;
 	--site-text-secondary: #5f605a;
-	--site-text-muted: #85857d;
+	--site-text-muted: #6b6c64;
 	--site-rule: #cbc8be;
+	--site-control: #87867c;
 	--site-grid: #e5e1d7;
 	--site-accent: #b84a32;
 	--site-accent-hover: #943925;
@@ -38,6 +39,7 @@
 	--site-text-secondary: #bbb8ae;
 	--site-text-muted: #85877f;
 	--site-rule: #56584f;
+	--site-control: #74766b;
 	--site-grid: #242720;
 	--site-accent: #e06b50;
 	--site-accent-hover: #ed8067;
@@ -51,6 +53,7 @@
 	--color-secondary: var(--site-text-secondary);
 	--color-muted: var(--site-text-muted);
 	--color-rule: var(--site-rule);
+	--color-control: var(--site-control);
 	--color-grid: var(--site-grid);
 	--color-accent: var(--site-accent);
 	--color-accent-hover: var(--site-accent-hover);

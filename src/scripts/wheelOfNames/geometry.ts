@@ -34,3 +34,15 @@ export function winningIndexForRotation(
 
   return Math.min(entryCount - 1, Math.floor(localAngle / arc));
 }
+
+export function sliceColorIndex(
+  sliceIndex: number,
+  sliceCount: number,
+  colorCount: number,
+): number {
+  const colorIndex = sliceIndex % colorCount;
+  const isLastSlice = sliceIndex === sliceCount - 1;
+
+  // The last slice touches the first, so it cannot reuse the first color.
+  return isLastSlice && sliceIndex > 0 && colorIndex === 0 ? 1 : colorIndex;
+}

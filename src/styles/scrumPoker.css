@@ -22,7 +22,9 @@
 
 .scrum-table {
 	position: relative;
-	min-height: 500px;
+	--table-fill: clamp(340px, calc(100svh - 431px), 800px);
+
+	min-height: var(--table-fill);
 	overflow: hidden;
 	border: 1px solid var(--site-rule);
 	border-radius: 48% / 26%;
@@ -36,6 +38,30 @@
 	box-shadow:
 		inset 0 0 0 10px var(--site-background),
 		inset 0 0 0 11px var(--site-rule);
+}
+
+.scrum-table:has(.scrum-player:nth-child(9)) {
+	min-height: max(400px, var(--table-fill));
+}
+
+.scrum-table:has(.scrum-distribution-panel > div > :nth-child(7)) {
+	min-height: max(460px, var(--table-fill));
+}
+
+.scrum-table:has(.scrum-player:nth-child(11)) {
+	min-height: max(480px, var(--table-fill));
+}
+
+.scrum-players:has(.scrum-player:nth-child(9)) {
+	--seat-radius-y: 43%;
+}
+
+#connection-dot {
+	transform: translateY(-1px);
+}
+
+.scrum-hand-area {
+	margin-top: 1.25rem;
 }
 
 .scrum-profile-dialog[open] {
@@ -100,9 +126,13 @@
 }
 
 .scrum-result-stat {
+	display: flex;
+	align-items: baseline;
+	flex-direction: row-reverse;
+	justify-content: space-between;
 	border: 1px solid var(--site-rule);
 	background: color-mix(in srgb, var(--site-background) 76%, transparent);
-	padding: 0.65rem 0.4rem;
+	padding: 0.35rem 0.75rem;
 }
 
 .scrum-timer {
@@ -134,6 +164,8 @@
 }
 
 .scrum-players {
+	--seat-radius-y: 38%;
+
 	position: absolute;
 	inset: 1.5rem;
 	pointer-events: none;
@@ -151,7 +183,7 @@
 
 .scrum-player {
 	position: absolute;
-	top: calc(50% + sin(var(--angle)) * 43%);
+	top: calc(50% + sin(var(--angle)) * var(--seat-radius-y));
 	left: calc(50% + cos(var(--angle)) * 45%);
 	width: 82px;
 	text-align: center;
@@ -339,18 +371,166 @@
 	}
 }
 
-@media (max-width: 47.5rem) {
+@media (min-width: 47.5625rem) {
+	div:has(> [data-scrum-tool] #poker-room:not(.hidden)) {
+		width: min(2100px, calc(100% - 48px));
+	}
+
+	[data-scrum-tool]:has(#poker-room:not(.hidden)) {
+		position: relative;
+	}
+
+	[data-scrum-tool]:has(#poker-room:not(.hidden)) .scrum-header {
+		position: absolute;
+		z-index: 1;
+		top: 1.7rem;
+		right: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	[data-scrum-tool]:has(#poker-room:not(.hidden)) .scrum-header-title {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	[data-scrum-tool]:has(#poker-room:not(.hidden)) main {
+		padding-top: 1rem;
+	}
+
+	.scrum-room-bar {
+		padding-right: 6.5rem;
+		padding-bottom: 1rem;
+	}
+
+	.scrum-room-bar h2 {
+		font-size: 2.25rem;
+	}
+}
+
+@media (min-width: 64rem) and (min-height: 70rem) {
+	.scrum-player {
+		width: 110px;
+	}
+
+	.scrum-player-card {
+		width: 66px;
+		height: 92px;
+		font-size: 2rem;
+	}
+
+	.scrum-player-name {
+		font-size: 0.85rem;
+	}
+
+	.scrum-players.is-revealed {
+		grid-template-columns: repeat(auto-fit, minmax(84px, 110px));
+	}
+
+	.scrum-hand-card {
+		flex-basis: 74px;
+		height: 104px;
+		font-size: 1.9rem;
+	}
+
 	.scrum-table {
-		min-height: 640px;
+		--table-fill: clamp(340px, calc(100svh - 453px), 800px);
+	}
+}
+
+@media (min-width: 110rem) and (min-height: 78rem) {
+	#room-content {
+		grid-template-columns: minmax(0, 1fr) 340px;
+	}
+
+	.scrum-table {
+		--table-fill: clamp(340px, calc(100svh - 489px), 800px);
+	}
+
+	.scrum-table-copy {
+		width: min(560px, 55%);
+	}
+
+	#round-status {
+		font-size: 3.5rem;
+	}
+
+	.scrum-timer {
+		font-size: 1.5rem;
+	}
+
+	.scrum-timer.is-urgent {
+		font-size: 1.8rem;
+	}
+
+	.scrum-player {
+		width: 130px;
+	}
+
+	.scrum-player-card {
+		width: 80px;
+		height: 112px;
+		font-size: 2.4rem;
+	}
+
+	.scrum-player-name {
+		font-size: 0.95rem;
+	}
+
+	.scrum-players.is-revealed {
+		grid-template-columns: repeat(auto-fit, minmax(104px, 130px));
+	}
+
+	.scrum-hand-card {
+		flex-basis: 110px;
+		height: 140px;
+		font-size: 2.4rem;
+	}
+}
+
+@media (max-width: 47.5rem) {
+	.scrum-play-area {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.scrum-hand-area {
+		order: -1;
+		margin-top: 0;
+	}
+
+	.scrum-hand {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		overflow: visible;
+	}
+
+	.scrum-table {
+		min-height: 440px;
 		border-radius: 32px;
+	}
+
+	.scrum-table:has(.scrum-player:nth-child(9)),
+	.scrum-table:has(.scrum-distribution-panel > div > :nth-child(7)),
+	.scrum-table:has(.scrum-results:not(.hidden)) {
+		min-height: 640px;
 	}
 
 	.scrum-players {
 		inset: 1rem;
 	}
 
+	.scrum-players:has(.scrum-player:nth-child(9)) {
+		--seat-radius-y: 44%;
+	}
+
 	.scrum-player {
-		top: calc(50% + sin(var(--angle)) * 44%);
+		top: calc(50% + sin(var(--angle)) * var(--seat-radius-y));
 		left: calc(50% + cos(var(--angle)) * 42%);
 		width: 66px;
 	}
@@ -405,6 +585,7 @@
 	}
 
 	.scrum-result-stat {
+		display: block;
 		padding: 0.45rem 0.2rem;
 	}
 }

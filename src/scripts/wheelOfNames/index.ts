@@ -1,6 +1,7 @@
 import {
   normalizeAngle,
   POINTER_RESTING_ANGLE,
+  sliceColorIndex,
   TAU,
   winningIndexForRotation,
 } from './geometry';
@@ -56,13 +57,13 @@ const CONFETTI_BURST_WAVES = [
   { origins: DELAYED_CONFETTI_BURST_ORIGINS, delay: 0.75 },
 ] as const;
 const WHEEL_COLORS = [
-  { fill: '#2f80a7', text: '#ffffff' },
-  { fill: '#d44d5c', text: '#ffffff' },
+  { fill: '#2c789d', text: '#ffffff' },
+  { fill: '#c9414f', text: '#ffffff' },
   { fill: '#f2b84b', text: '#221f1a' },
-  { fill: '#188977', text: '#ffffff' },
+  { fill: '#147d6c', text: '#ffffff' },
   { fill: '#7557a8', text: '#ffffff' },
-  { fill: '#e36f38', text: '#ffffff' },
-  { fill: '#4f9567', text: '#ffffff' },
+  { fill: '#b9501d', text: '#ffffff' },
+  { fill: '#3f7f55', text: '#ffffff' },
   { fill: '#f0dc5e', text: '#221f1a' },
 ];
 
@@ -361,7 +362,8 @@ function drawWheel(
     context.moveTo(center, center);
     context.arc(center, center, rimRadius, start, start + arc);
     context.closePath();
-    const color = WHEEL_COLORS[index % WHEEL_COLORS.length];
+    const color =
+      WHEEL_COLORS[sliceColorIndex(index, entries.length, WHEEL_COLORS.length)];
     context.fillStyle = color.fill;
     context.fill();
     context.strokeStyle = 'rgba(255,255,255,.72)';

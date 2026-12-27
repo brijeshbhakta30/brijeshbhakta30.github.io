@@ -5,6 +5,7 @@ import {
   normalizeAngle,
   POINTER_RESTING_ANGLE,
   pointerAngleForOffset,
+  sliceColorIndex,
   TAU,
   winningIndexForRotation,
 } from './geometry.ts';
@@ -38,4 +39,20 @@ test('winner switches at slice boundaries without an off-by-one shift', () => {
 
   assert.equal(winningIndexForRotation(entryCount, 0, boundary - 1e-9), 0);
   assert.equal(winningIndexForRotation(entryCount, 0, boundary + 1e-9), 1);
+});
+
+test('adjacent slices never share a color, including across the wrap', () => {
+  const colorCount = 8;
+
+  for (let sliceCount = 2; sliceCount <= 200; sliceCount += 1) {
+    for (let index = 0; index < sliceCount; index += 1) {
+      const next = (index + 1) % sliceCount;
+
+      assert.notEqual(
+        sliceColorIndex(index, sliceCount, colorCount),
+        sliceColorIndex(next, sliceCount, colorCount),
+        `slices ${index} and ${next} of ${sliceCount}`,
+      );
+    }
+  }
 });
