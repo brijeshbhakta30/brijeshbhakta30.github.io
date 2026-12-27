@@ -1,63 +1,153 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Eyebrow from '../components/Eyebrow.astro';
-import FeatureGrid from '../components/FeatureGrid.astro';
-import FeatureItem from '../components/FeatureItem.astro';
-import Notice from '../components/Notice.astro';
-import PageHeader from '../components/PageHeader.astro';
-import TextLink from '../components/TextLink.astro';
+import {
+  education,
+  entryRange,
+  experience,
+  formatResumeRange,
+  resumeProfile,
+  skills,
+} from '../data/resume';
+
+const sectionClass =
+  'grid grid-cols-[1fr_3fr] gap-8 border-b border-rule py-[clamp(3rem,6vw,6rem)] max-mobile:grid-cols-1 print:grid-cols-[1fr_4fr] print:gap-4 print:py-3 print:break-inside-avoid-page';
+const sectionHeadingClass =
+  'm-0 font-mono text-sm font-semibold tracking-[0.12em] text-accent uppercase print:text-[8pt]';
+const metaClass =
+  'm-0 font-mono text-sm tracking-[0.06em] text-muted uppercase print:text-[7.5pt] print:text-secondary';
 ---
 
 <BaseLayout
   title="Resume"
-  description="Resume and professional summary for software engineer Brijesh Bhakta."
+  description="Resume of Brijesh Bhakta, a full-stack engineer and frontend lead with 10 years across web, mobile, and backend development."
 >
-  <PageHeader
-    eyebrow="Resume"
-    title="A decade across product engineering."
-    description="Backend services, web applications, and mobile product infrastructure, grounded in a Computer Science Engineering education."
-  />
-  <section
-    class="grid grid-cols-[1fr_2fr] gap-8 border-b border-rule py-[clamp(5rem,10vw,10rem)] max-mobile:grid-cols-1"
+  <header
+    class="border-b border-rule pt-[clamp(2rem,6vw,6rem)] pb-[clamp(2rem,3vw,3rem)] print:pt-0 print:pb-3"
   >
+    <Eyebrow class="print:hidden">Resume</Eyebrow>
+    <h1
+      class="mb-4 font-serif text-[clamp(3.4rem,7vw,7rem)] leading-[0.98] font-normal tracking-[-0.035em] print:mb-1 print:text-[24pt]"
+    >
+      {resumeProfile.name}
+    </h1>
+    <p
+      class="mb-6 font-mono text-base tracking-[0.08em] uppercase print:mb-2 print:text-[9pt]"
+    >
+      {resumeProfile.headline}
+    </p>
+    <ul
+      class="m-0 mb-8 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-secondary print:mb-3 print:gap-x-4 print:text-[8.5pt]"
+      aria-label="Contact details"
+    >
+      <li>{resumeProfile.location}</li>
+      <li>
+        <a href={`mailto:${resumeProfile.email}`}>{resumeProfile.email}</a>
+      </li>
+      {
+        resumeProfile.links.map(({ href, label }) => (
+          <li>
+            <a href={href} rel="me">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p
+      class="max-w-[820px] text-[clamp(1.2rem,2vw,1.45rem)] leading-normal text-secondary print:mb-0 print:max-w-none print:text-[9.5pt] print:text-foreground"
+    >
+      {resumeProfile.summary}
+    </p>
+    <button
+      type="button"
+      class="mt-4 cursor-pointer border-0 bg-transparent p-0 font-mono text-[0.8rem] font-semibold tracking-[0.06em] text-accent uppercase hover:text-accent-hover print:hidden"
+      onclick="window.print()"
+    >
+      Save as PDF ↓
+    </button>
+  </header>
+
+  <section class={sectionClass} aria-labelledby="experience-title">
+    <h2 class={sectionHeadingClass} id="experience-title">Experience</h2>
     <div>
-      <Eyebrow>Resume archive</Eyebrow>
-      <Notice>
-        This PDF may not reflect my latest experience. Please get in touch for the most up-to-date version.
-      </Notice>
-    </div>
-    <div class="max-w-[760px]">
-      <h2
-        class="mb-8 font-serif text-[clamp(2.4rem,5vw,5rem)] leading-[0.98] font-normal tracking-[-0.035em]"
-      >
-        Resume
-      </h2>
-      <p
-        class="max-w-[720px] text-[clamp(1.2rem,2vw,1.55rem)] leading-normal text-secondary"
-      >
-        Download my five-page resume for details on my education, earlier experience, technical skills, and projects.
-      </p>
-      <TextLink href="/resume.pdf" download accent>Download resume ↓</TextLink>
+      {
+        experience.map((entry) => (
+          <article class="border-b border-rule pb-8 not-first:pt-8 last:border-b-0 last:pb-0 print:break-inside-avoid print:pb-2 print:not-first:pt-2">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 class="m-0 font-serif text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.2] font-normal print:text-[12pt]">
+                {entry.organization}
+                {entry.arrangement && (
+                  <span class="text-secondary"> · {entry.arrangement}</span>
+                )}
+              </h3>
+              <p class={metaClass}>{entryRange(entry)}</p>
+            </div>
+            <p class:list={[metaClass, 'mt-1 mb-3 print:mb-1']}>
+              {entry.location}
+              {entry.remote && ' (Remote)'}
+            </p>
+            <ul class="m-0 mb-3 list-none p-0 print:mb-1">
+              {entry.roles.map((role) => (
+                <li class="flex flex-wrap items-baseline justify-between gap-x-6 font-semibold print:text-[9.5pt]">
+                  <span>
+                    {role.title}
+                    {role.detail && (
+                      <span class="font-normal text-secondary">
+                        {' '}
+                        · {role.detail}
+                      </span>
+                    )}
+                  </span>
+                  {entry.roles.length > 1 && (
+                    <span class={metaClass}>
+                      {formatResumeRange(role.start, role.end)}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {entry.context && (
+              <p class="mb-2 text-secondary italic print:mb-1 print:text-[9pt]">
+                {entry.context}
+              </p>
+            )}
+            <ul class="m-0 list-disc space-y-2 pl-5 text-secondary marker:text-accent print:space-y-0.5 print:pl-4 print:text-[9pt] print:leading-snug print:text-foreground">
+              {entry.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
     </div>
   </section>
-  <section class="border-b border-rule py-[clamp(5rem,10vw,10rem)]">
-    <Eyebrow>At a glance</Eyebrow>
-    <FeatureGrid>
-      <FeatureItem title="Experience">
-        <p>
-          Building software professionally since 2016, across product, platform, and application development.
-        </p>
-      </FeatureItem>
-      <FeatureItem title="Range">
-        <p>
-          Experience across Node.js, React, React Native, Java, Python, PHP, Angular, relational databases, MongoDB and DynamoDB.
-        </p>
-      </FeatureItem>
-      <FeatureItem title="Education">
-        <p>
-          B.Tech in Computer Science Engineering from Uka Tarsadia University, 2016.
-        </p>
-      </FeatureItem>
-    </FeatureGrid>
+
+  <section class={sectionClass} aria-labelledby="skills-title">
+    <h2 class={sectionHeadingClass} id="skills-title">Skills</h2>
+    <dl
+      class="m-0 grid grid-cols-[max-content_1fr] gap-x-8 gap-y-3 print:gap-x-4 print:gap-y-0.5 print:text-[9pt]"
+    >
+      {
+        skills.map((group) => (
+          <>
+            <dt class="font-semibold">{group.label}</dt>
+            <dd class="m-0 text-secondary print:text-foreground">
+              {group.items.join(' · ')}
+            </dd>
+          </>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class={sectionClass} aria-labelledby="education-title">
+    <h2 class={sectionHeadingClass} id="education-title">Education</h2>
+    <p class="m-0 print:text-[9pt]">
+      <span class="font-semibold">{education.degree}</span>{' '}
+      <span class="text-secondary"
+        >· {education.institution} · {education.year}</span
+      >
+    </p>
   </section>
 </BaseLayout>

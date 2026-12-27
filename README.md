@@ -47,7 +47,7 @@ pnpm preview
 
 Markdown articles live in `src/content/writing/` and are loaded as Astro's typed `writing` content collection. Each post defines its canonical URL, category, and tags in frontmatter. The former `/getting-started-with-es6` address redirects to `/javascript/getting-started-with-es6`.
 
-The original resume remains at `static/resume.pdf`. The preserved custom domain is stored in both the repository-root `CNAME` and `static/CNAME`; Astro copies the latter to the production build.
+The resume lives in `src/data/resume.ts` and renders at `/resume`; its print styles produce the PDF through the browser's Save as PDF. The preserved custom domain is stored in both the repository-root `CNAME` and `static/CNAME`; Astro copies the latter to the production build.
 
 ## Styling and tools
 

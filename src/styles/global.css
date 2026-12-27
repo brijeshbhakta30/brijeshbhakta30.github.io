@@ -296,3 +296,37 @@
 		}
 	}
 }
+
+/* Print: light palette, no site chrome or background grid. Used for the resume PDF. */
+@media print {
+	@page {
+		size: A4;
+		margin: 12mm 14mm;
+	}
+
+	:root,
+	:root[data-theme="dark"] {
+		--site-background: #fff;
+		--site-surface: #fff;
+		--site-text: #191a17;
+		--site-text-secondary: #4a4b46;
+		--site-text-muted: #5f605a;
+		--site-rule: #d6d3ca;
+		--site-accent: #a3402a;
+		color-scheme: light;
+	}
+
+	body {
+		font-size: 9.5pt;
+		line-height: 1.4;
+	}
+
+	body::before,
+	html::after {
+		display: none;
+	}
+
+	a {
+		text-decoration: none;
+	}
+}
