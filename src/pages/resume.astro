@@ -100,7 +100,7 @@ const metaClass =
                     )}
                   </span>
                   {entry.roles.length > 1 && (
-                    <span class={metaClass}>
+                    <span class:list={[metaClass, 'font-normal']}>
                       {formatResumeRange(role.start, role.end)}
                     </span>
                   )}

@@ -42,7 +42,12 @@ export const setConnection = (
   status: ConnectionStatus,
 ) => {
   elements.connectionLabel.lastChild!.textContent = ` ${label}`;
-  elements.connectionDot.className = `size-2 rounded-full ${status === 'connected' ? 'bg-accent' : (status === 'connecting' ? 'bg-amber-500 animate-pulse' : 'bg-red-500')}`;
+  elements.connectionDot.className = `size-2 rounded-full ${status === 'connected' ? 'bg-emerald-600' : (status === 'connecting' ? 'bg-amber-500 animate-pulse' : 'bg-red-500')}`;
+};
+
+// Rewriting identical text still fires live-region and mutation updates.
+const setText = (element: HTMLElement, text: string) => {
+  if (element.textContent !== text) element.textContent = text;
 };
 
 export const updateTimerDisplay = (
@@ -50,7 +55,10 @@ export const updateTimerDisplay = (
   state: RoomState,
 ) => {
   const secondsLeft = timerSecondsLeft(state);
-  elements.timerDisplay.textContent = `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, '0')}`;
+  setText(
+    elements.timerDisplay,
+    `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, '0')}`,
+  );
   const running = state.timerEndsAt !== null;
   elements.timerDisplay.classList.toggle('is-running', running);
   elements.timerDisplay.classList.toggle(
@@ -234,11 +242,10 @@ export const renderScrumPoker = ({
     : players;
 
   elements.roundLabel.textContent = `Round ${state.round}`;
-  elements.roundStatus.textContent = state.revealed
-    ? 'The cards are on the table'
-    : (voted === total && total > 0
-      ? 'Everyone has voted'
-      : `${voted} of ${total} voted`);
+  let roundStatus = `${voted} of ${total} voted`;
+  if (state.revealed) roundStatus = 'The cards are on the table';
+  else if (voted === total && total > 0) roundStatus = 'Everyone has voted';
+  setText(elements.roundStatus, roundStatus);
   elements.timerInput.value = String(state.timerDuration);
   elements.timerInput.disabled = state.revealed;
   elements.autoRevealInput.checked = state.autoReveal;
@@ -321,7 +328,7 @@ export const renderScrumPoker = ({
   elements.participantList.innerHTML = players
     .map((player) => {
       const status = votingStatusFor(player, state, playerPresence(player));
-      return `<li class="flex items-center justify-between gap-3"><span class="min-w-0 truncate">${escapeHtml(player.name)}${player.id === localPlayerId ? ' (you)' : ''}</span><span class="shrink-0 font-mono text-[0.65rem] tracking-[0.04em] text-muted uppercase">${votingStatusLabel(status)}</span></li>`;
+      return `<li class="flex items-center justify-between gap-3"><span class="min-w-0 truncate">${escapeHtml(player.name)}${player.id === localPlayerId ? ' (you)' : ''}</span><span class="shrink-0 font-mono text-[0.75rem] tracking-[0.04em] text-muted uppercase">${votingStatusLabel(status)}</span></li>`;
     })
     .join('');
   for (const button of elements.cardButtons) {

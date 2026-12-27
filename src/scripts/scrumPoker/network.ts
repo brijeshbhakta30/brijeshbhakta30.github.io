@@ -765,7 +765,7 @@ export const createScrumPokerNetwork = ({
       (connection) => connection.open,
     ).length;
     if (others.length === 0 || openCount)
-      setConnection('Peer-to-peer topology live', 'connected');
+      setConnection('Connected', 'connected');
     else setConnection('Reconnecting…', 'connecting');
   };
 
@@ -1366,7 +1366,7 @@ export const createScrumPokerNetwork = ({
   const start = () => {
     destroy();
     disposed = false;
-    setConnection('Joining resilient topology', 'connecting');
+    setConnection('Joining room…', 'connecting');
     void startPeer();
   };
 

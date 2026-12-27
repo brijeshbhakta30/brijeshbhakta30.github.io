@@ -124,7 +124,7 @@ export const createRoomController = (
       await navigator.clipboard.writeText(inviteUrl(getCurrentRoom()));
       showToast('Invite link copied');
     } catch {
-      showToast(`Room code: ${getCurrentRoom()}`);
+      showToast(`Room ID: ${getCurrentRoom()}`);
     }
   };
 
